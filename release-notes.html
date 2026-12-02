@@ -5,72 +5,907 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release notes · Manifesto theme by PxlsLab</title>
 <meta name="description" content="Documentation and support for Manifesto, a Shopify theme for fashion and apparel brands by PxlsLab.">
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem('manifesto-docs-theme');
+    if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+})();
+</script>
 <style>
-:root { --bg: #f5f1ea; --fg: #1f2a36; --heading: #0d1b2a; --muted: #5f6b77; --line: #d9cfbf; --accent: #7d5a30; --card: #fbf9f5; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0d1b2a; --fg: #dcd6cb; --heading: #f5f1ea; --muted: #a7a196; --line: #2b3b4f; --accent: #cdb083; --card: #13243a; } }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-header { border-bottom: 1px solid var(--line); }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; max-width: 72rem; margin: 0 auto; padding: 1rem 1rem; }
-.brand { margin-right: auto; color: var(--heading); font: 500 1.5rem/1 Georgia, "Times New Roman", serif; text-decoration: none; }
-.brand small { color: var(--muted); font: 0.8rem -apple-system, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
-nav { display: flex; gap: 1.25rem; }
-nav a { color: var(--fg); text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
-nav a[aria-current="page"] { border-color: var(--accent); color: var(--heading); }
-.layout { display: grid; gap: 2.5rem; max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
-@media (min-width: 900px) { .layout { grid-template-columns: 15rem minmax(0, 1fr); } aside { position: sticky; top: 1.5rem; align-self: start; } }
-aside ol { margin: 0; padding: 0; list-style: none; font-size: 0.92rem; }
-aside a { display: block; padding: 0.3rem 0; color: var(--muted); text-decoration: none; }
-aside a:hover { color: var(--heading); }
-main { min-width: 0; }
-h1, h2, h3 { color: var(--heading); font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.2; }
-h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); margin-top: 0; }
-h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-a { color: var(--accent); }
-code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--card); font-size: 0.9em; }
-pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
-pre code { padding: 0; background: none; }
-.table { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-th, td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-th { color: var(--heading); }
-blockquote { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 3px solid var(--accent); background: var(--card); }
-hr { display: none; }
-.cta { display: inline-block; margin: 0.5rem 0 1.5rem; padding: 0.75rem 1.25rem; border-radius: 4px; background: var(--heading); color: var(--bg); text-decoration: none; }
-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
-footer p { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; }
+:root {
+  --bg: #f6f2eb;
+  --surface: #fbf9f5;
+  --surface-2: #efe9de;
+  --fg: #24303c;
+  --heading: #0d1b2a;
+  --muted: #5d6874;
+  --line: #dfd6c7;
+  --line-strong: #c8bba6;
+  --accent: #7d5a30;
+  --accent-soft: rgba(125, 90, 48, 0.1);
+  --shadow: 0 1px 2px rgba(13, 27, 42, 0.04), 0 8px 24px rgba(13, 27, 42, 0.04);
+  --header-h: 4rem;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1824;
+    --surface: #142233;
+    --surface-2: #1b2d42;
+    --fg: #d7d2c8;
+    --heading: #f5f1ea;
+    --muted: #9aa4b0;
+    --line: #25364a;
+    --line-strong: #374c66;
+    --accent: #d3b484;
+    --accent-soft: rgba(211, 180, 132, 0.12);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1824;
+  --surface: #142233;
+  --surface-2: #1b2d42;
+  --fg: #d7d2c8;
+  --heading: #f5f1ea;
+  --muted: #9aa4b0;
+  --line: #25364a;
+  --line-strong: #374c66;
+  --accent: #d3b484;
+  --accent-soft: rgba(211, 180, 132, 0.12);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1.5rem); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15.5px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky top bar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  max-width: 78rem;
+  min-height: var(--header-h);
+  margin: 0 auto;
+  padding: 0.65rem 1.25rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-right: auto;
+  color: var(--heading);
+  font: 500 1.35rem/1 var(--serif);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.brand__by {
+  color: var(--muted);
+  font: 500 0.72rem/1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.brand__ver {
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 500 0.68rem/1 var(--sans);
+  letter-spacing: 0.04em;
+}
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.site-nav a {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.site-nav a:hover { color: var(--heading); background: var(--surface-2); }
+.site-nav a[aria-current="page"] { color: var(--heading); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-box input {
+  width: 13rem;
+  padding: 0.42rem 2.2rem 0.42rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--heading);
+  font: 0.875rem/1.2 var(--sans);
+  transition: border-color 0.15s ease, width 0.2s ease, box-shadow 0.15s ease;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-box input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  width: 16rem;
+}
+.search-box__icon {
+  position: absolute;
+  left: 0.7rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-box__kbd {
+  position: absolute;
+  right: 0.6rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font: 500 0.68rem/1 var(--mono);
+  pointer-events: none;
+}
+.search-results {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: none;
+}
+.search-results.is-open { display: block; }
+.search-results__item {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+.search-results__item:hover,
+.search-results__item:focus-visible { background: var(--surface-2); color: var(--heading); outline: none; }
+.search-results__title { display: block; color: var(--heading); font-weight: 600; }
+.search-results__snippet { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.search-results__empty { padding: 0.85rem 0.75rem; color: var(--muted); font-size: 0.88rem; }
+
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--heading);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.theme-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
+
+/* Layout */
+.layout {
+  display: grid;
+  gap: 2rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+}
+.layout--single {
+  max-width: 54rem;
+}
+@media (min-width: 960px) {
+  .layout--with-toc {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: 3.25rem;
+    padding-top: 2.5rem;
+  }
+  .toc-desktop {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    align-self: start;
+    max-height: calc(100vh - var(--header-h) - 3rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  .toc-mobile { display: none; }
+}
+@media (max-width: 959px) {
+  .toc-desktop { display: none; }
+  .search-box input { width: 9.5rem; }
+  .search-box input:focus { width: 12.5rem; }
+  .search-box__kbd { display: none; }
+}
+
+/* Sidebar TOC */
+.toc__heading {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.toc-list a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.32rem 0 0.32rem 0.9rem;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.toc-list li.toc-sub a {
+  padding-left: 1.55rem;
+  font-size: 0.815rem;
+}
+.toc-list a:hover { color: var(--heading); }
+.toc-list a.is-active {
+  color: var(--heading);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+
+.toc-help {
+  margin-top: 1.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.84rem;
+}
+.toc-help strong { display: block; color: var(--heading); margin-bottom: 0.25rem; }
+.toc-help p { margin: 0 0 0.65rem; color: var(--muted); line-height: 1.5; }
+.toc-help a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.toc-help a:hover { text-decoration: underline; }
+
+/* Mobile TOC dropdown */
+.toc-mobile {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.toc-mobile summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  color: var(--heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.toc-mobile summary::-webkit-details-marker { display: none; }
+.toc-mobile summary::after { content: "▾"; color: var(--muted); transition: transform 0.2s ease; }
+.toc-mobile[open] summary::after { transform: rotate(180deg); }
+.toc-mobile .toc-list {
+  margin: 0 0.75rem 0.75rem;
+  padding-top: 0.25rem;
+}
+
+/* Main content */
+main { min-width: 0; max-width: 52rem; }
+.hero {
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero__eyebrow {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 0.75rem;
+  color: var(--heading);
+  font: 500 clamp(2rem, 1.5rem + 1.8vw, 2.75rem)/1.12 var(--serif);
+  letter-spacing: -0.02em;
+}
+.hero__lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  max-width: 44rem;
+}
+
+/* Quick start cards */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.85rem;
+  margin: 0 0 2.5rem;
+}
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.quick-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.quick-card__kicker {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.quick-card strong {
+  color: var(--heading);
+  font: 500 1.05rem/1.3 var(--serif);
+}
+.quick-card span:last-child {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* Support banner */
+.support-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.support-banner__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pill--muted {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: var(--heading);
+  color: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.cta:hover { opacity: 0.88; }
+
+/* Typography */
+h2, h3, h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--heading);
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.25;
+}
+h2 {
+  margin: 3rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
+}
+main > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.22rem;
+}
+h4 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.heading-anchor {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.85em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+h2:hover .heading-anchor,
+h3:hover .heading-anchor,
+.heading-anchor:focus-visible { opacity: 1; color: var(--accent); }
+
+p { margin: 0 0 1rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+strong { color: var(--heading); font-weight: 600; }
+
+ul, ol { margin: 0 0 1.25rem; padding-left: 1.35rem; }
+li { margin-bottom: 0.45rem; }
+li::marker { color: var(--accent); }
+
+.step-list {
+  list-style: none;
+  counter-reset: step;
+  padding-left: 0;
+}
+.step-list li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 2.35rem;
+  margin-bottom: 0.85rem;
+}
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.12rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--heading);
+  font: 600 0.78rem/1 var(--sans);
+}
+
+/* Code & copy */
+code {
+  padding: 0.12em 0.4em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--heading);
+  font: 0.86em/1.4 var(--mono);
+}
+.code-wrap {
+  position: relative;
+  margin: 1rem 0 1.5rem;
+}
+pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 4.5rem 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+pre code { padding: 0; border: 0; background: none; font-size: 0.86rem; }
+.copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font: 500 0.74rem/1 var(--sans);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.copy-btn:hover { color: var(--heading); border-color: var(--line-strong); }
+
+/* Tables */
+.table-wrap {
+  margin: 1rem 0 1.6rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+thead th {
+  padding: 0.72rem 0.95rem;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 0.72rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+tbody td:first-child { color: var(--heading); font-weight: 500; }
+
+/* Callouts & blockquotes */
+.callout, blockquote {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface);
+}
+.callout__label {
+  margin-bottom: 0.3rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.callout p { margin: 0; font-size: 0.93rem; }
+
+/* FAQ accordions */
+.faq-item {
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color 0.15s ease;
+}
+.faq-item[open] { border-color: var(--line-strong); }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus {
+  position: relative;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.55rem;
+  height: 1.5px;
+  background: var(--heading);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item[open] .faq-plus::after { opacity: 0; transform: translate(-50%, -50%) rotate(0deg); }
+.faq-answer {
+  padding: 0 1.1rem 1rem;
+  color: var(--fg);
+  font-size: 0.93rem;
+}
+.faq-answer p { margin: 0; }
+
+/* Page footer nav */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.page-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--heading);
+  text-decoration: none;
+  min-width: 12rem;
+  transition: border-color 0.15s ease;
+}
+.page-nav a:hover { border-color: var(--accent); }
+.page-nav small { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.page-nav__next { margin-left: auto; text-align: right; }
+
+/* Site footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+.site-footer p { margin: 0; }
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--heading);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="index.html">Manifesto <small>by PxlsLab</small></a><nav><a href="index.html">Documentation</a> <a href="support.html">Support</a> <a href="release-notes.html" aria-current="page">Release notes</a> </nav></div></header>
-<div class="layout">
-<aside><ol><li><a href="#1-0-0-first-release">1.0.0 (first release)</a></li></ol></aside>
-<main><h1 id="manifesto-release-notes">Manifesto release notes</h1>
-<h2 id="1-0-0-first-release">1.0.0 (first release)</h2>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">Manifesto <span class="brand__by">by PxlsLab</span><span class="brand__ver">v1.0</span></a>
+    <nav class="site-nav" aria-label="Primary"><a href="index.html">Documentation</a><a href="support.html">Support</a><a href="release-notes.html" aria-current="page">Release notes</a></nav>
+    <div class="header-tools">
+      <div class="search-box">
+        <svg class="search-box__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input type="search" id="docsSearch" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+        <span class="search-box__kbd" aria-hidden="true">/</span>
+        <div class="search-results" id="docsSearchResults" role="listbox" aria-label="Search results"></div>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle color mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout layout--with-toc">
+  <aside class="toc-desktop" aria-label="Table of contents"><p class="toc__heading">On this page</p><ol class="toc-list"><li class="toc-main"><a href="#1-0-0-first-release">1.0.0 (first release)</a></li><li class="toc-sub"><a href="#shop-by-outfit">Shop by outfit</a></li><li class="toc-sub"><a href="#product-cards-and-collections">Product cards and collections</a></li><li class="toc-sub"><a href="#more-ways-to-sell">More ways to sell</a></li><li class="toc-sub"><a href="#editorial-sections">Editorial sections</a></li><li class="toc-sub"><a href="#collections-and-product-page-extras">Collections and product page extras</a></li><li class="toc-sub"><a href="#video">Video</a></li><li class="toc-sub"><a href="#languages-and-seo">Languages and SEO</a></li><li class="toc-sub"><a href="#product-page">Product page</a></li><li class="toc-sub"><a href="#home-page-and-content-sections">Home page and content sections</a></li><li class="toc-sub"><a href="#header-cart-and-global">Header, cart and global</a></li><li class="toc-sub"><a href="#theme-editor">Theme editor</a></li></ol><div class="toc-help"><strong>Need a hand?</strong><p>Questions about setup or settings? We reply within 2 business days.</p><a href="https://tally.so/r/8NxgAk" target="_blank" rel="noopener">Contact support ↗</a></div></aside>
+  <main>
+    <details class="toc-mobile"><summary>On this page</summary><ol class="toc-list"><li class="toc-main"><a href="#1-0-0-first-release">1.0.0 (first release)</a></li><li class="toc-sub"><a href="#shop-by-outfit">Shop by outfit</a></li><li class="toc-sub"><a href="#product-cards-and-collections">Product cards and collections</a></li><li class="toc-sub"><a href="#more-ways-to-sell">More ways to sell</a></li><li class="toc-sub"><a href="#editorial-sections">Editorial sections</a></li><li class="toc-sub"><a href="#collections-and-product-page-extras">Collections and product page extras</a></li><li class="toc-sub"><a href="#video">Video</a></li><li class="toc-sub"><a href="#languages-and-seo">Languages and SEO</a></li><li class="toc-sub"><a href="#product-page">Product page</a></li><li class="toc-sub"><a href="#home-page-and-content-sections">Home page and content sections</a></li><li class="toc-sub"><a href="#header-cart-and-global">Header, cart and global</a></li><li class="toc-sub"><a href="#theme-editor">Theme editor</a></li></ol></details>
+    <div class="hero">
+      <span class="hero__eyebrow">Changelog</span>
+      <h1>Manifesto release notes</h1>
+      
+      
+    </div>
+    
+    <h2 id="1-0-0-first-release"><span>1.0.0 (first release)</span><a class="heading-anchor" href="#1-0-0-first-release" aria-label="Link to 1.0.0 (first release)">#</a></h2>
 <p>Manifesto is an editorial theme for fashion and apparel brands: quiet layouts, large imagery and shopping tools built around outfits.</p>
-<h3 id="shop-by-outfit">Shop by outfit</h3>
+<h3 id="shop-by-outfit"><span>Shop by outfit</span><a class="heading-anchor" href="#shop-by-outfit" aria-label="Link to Shop by outfit">#</a></h3>
 <ul><li><strong>Shop the look</strong> (outfit ring): outfits stand in a row; the front one opens full screen with numbered dots on each piece, and the pieces open in a side panel (large screens) or a sheet (phones) with one dropdown per option, Add to cart per item and "Add full look to bag".</li><li><strong>Shoppable image</strong>: dots or numbers on a photo; the whole photo opens the look.</li><li><strong>Bundle builder</strong> with tiered, fixed-price or buy X get Y rewards, shown in the cart progress bar.</li></ul>
-<h3 id="product-cards-and-collections">Product cards and collections</h3>
-<ul><li>Photo slider on cards (automatic or swipe/drag only), with a progress bar; one-color cards show that color's photos first.</li><li>Color swatches, quick add for single-variant products, quick view, badges (sale, sold out, pre-order, low stock), sale ribbon, text inset and quick add icon size settings.</li><li>Cards per row set by card size, grid spacing and side margin settings, full-width grids, a standard / wide view switch and a 1 / 2 / 3 per row switch on phones.</li><li>Collection banner, promo tiles placed by position, breadcrumbs, filters (drawer or sidebar, swatch filters), sorting.</li></ul>
-<h3 id="more-ways-to-sell">More ways to sell</h3>
+<h3 id="product-cards-and-collections"><span>Product cards and collections</span><a class="heading-anchor" href="#product-cards-and-collections" aria-label="Link to Product cards and collections">#</a></h3>
+<ul><li>Photo slider on cards (automatic or swipe/drag only), with a progress bar; one-color cards show that color's photos first.</li><li>Color swatches, quick add for single-variant products, quick view, badges (sale, sold out, pre-order, low stock), sale ribbon, text inset and quick add icon size settings.</li><li>Cards per row set by card size, grid spacing and side margin settings, full-width grids, a 3-mode desktop view switch (Standard, Wide and Compact) and a 1 / 2 / 3 per row switch on phones (remembered for the current visit).</li><li>Collection banner, promo tiles placed by position, breadcrumbs, filters (drawer or sidebar, swatch filters), sorting, and deterministic seeded shuffle for one-card-per-color splits (supporting EU color option names).</li></ul>
+<h3 id="more-ways-to-sell"><span>More ways to sell</span><a class="heading-anchor" href="#more-ways-to-sell" aria-label="Link to More ways to sell">#</a></h3>
 <ul><li><strong>Promo popup</strong> (discount code with Copy, after a delay, a scroll depth or exit intent) and an <strong>age check</strong> that must be answered before the store opens.</li><li><strong>Before / after</strong> image slider and a <strong>Video</strong> section (Shopify video, YouTube or Vimeo, loaded on play, or a muted looping background).</li><li>Collection and search pages: page numbers, a <strong>Load more</strong> button or <strong>infinite scroll</strong>.</li><li><strong>Notify me when it's back</strong> on sold-out variants (through the store's contact form, no app), <strong>gift wrapping</strong> in the cart and a <strong>quick order list</strong> for bulk and wholesale buyers.</li></ul>
-<h3 id="editorial-sections">Editorial sections</h3>
-<ul><li>Collection index: numbered collections beside a scrollable photo panel</li><li>Collection peek: full-screen collections in an endless loop (swipe, drag, trackpad or timer) with hover product cards; titles change with a masked lift-and-rise</li><li>Product exploded view, Product scroll story (chapters show the product's photos or images of their own), Product giant name and Product color stage sections</li><li><strong>Video reels</strong>: vertical videos that play silently in a row, each with its product and Add to cart; a tap opens them full screen with sound on, muted or off (a setting). Optional <strong>story circles</strong> under the heading.</li><li><strong>Stories</strong>: Instagram-style circles opening full-screen stories (photo or video) with a product to shop.</li><li><strong>Statement</strong>: one large sentence whose [bracketed] words are filled with, or reveal, a photo and can link to a collection.</li><li><strong>Collection spotlight</strong> (full-width image with an endless row of collection names: the middle one large with its number, the others small labels; the whole photo opens the collection), <strong>Collection names</strong> (the image follows the pointer), <strong>Banner with product</strong> (full-screen photo with a live product card), <strong>Sideways banners</strong> (slide sideways while the page scrolls), <strong>Image window</strong> (fixed image band), <strong>Image zoom on scroll</strong>, <strong>Photo gallery</strong> (customer or Instagram photos linked to products).</li><li>Accent words: put words of a heading in {curly brackets} to set them in the accent font.</li><li>Large logo at the top that shrinks into the header as shoppers scroll (optional).</li></ul>
-<h3 id="collections-and-product-page-extras">Collections and product page extras</h3>
+<h3 id="editorial-sections"><span>Editorial sections</span><a class="heading-anchor" href="#editorial-sections" aria-label="Link to Editorial sections">#</a></h3>
+<ul><li>Collection index: numbered collections beside a scrollable photo panel</li><li>Collection peek: full-screen collections in an endless loop (swipe, drag, trackpad or timer) with clickable hover product cards and color swatches; titles change with a masked lift-and-rise</li><li>Product exploded view, Product scroll story (chapters show the product's photos or images of their own), Product giant name and Product color stage sections</li><li><strong>Video reels</strong>: vertical videos that play silently in a row (480p mobile / 720p desktop previews via true lazy <code>data-src</code> loading with Save-Data / 2G awareness), each with its product and Add to cart; a tap opens them full screen in 1080p with sound on, muted or off (a setting). Optional <strong>story circles</strong> under the heading.</li><li><strong>Stories</strong>: Instagram-style circles opening full-screen stories (photo or video) with a product to shop.</li><li><strong>Statement</strong>: one large sentence whose [bracketed] words are filled with, or reveal, a photo and can link to a collection.</li><li><strong>Collection spotlight</strong> (full-width image with an endless row of collection names: the middle one large with its number, the others small labels; the whole photo opens the collection), <strong>Collection names</strong> (the image follows the pointer), <strong>Banner with product</strong> (full-screen photo with a live product card), <strong>Sideways banners</strong> (slide sideways while the page scrolls), <strong>Image window</strong> (fixed image band), <strong>Image zoom on scroll</strong>, <strong>Photo gallery</strong> (customer or Instagram photos linked to products).</li><li>Accent words: put words of a heading in {curly brackets} to set them in the accent font.</li><li>Large logo at the top that shrinks into the header as shoppers scroll (optional).</li></ul>
+<h3 id="collections-and-product-page-extras"><span>Collections and product page extras</span><a class="heading-anchor" href="#collections-and-product-page-extras" aria-label="Link to Collections and product page extras">#</a></h3>
 <ul><li>Grid layouts with larger feature cards (every 7th or 5th product large, wide cards, mixed) and a "Product / On model" photo switch.</li><li>Collection with image: product details and Add to cart over the photo, image and product photo heights for phones.</li><li>Shop the look: smooth dragging, swiping and trackpad scrolling.</li><li><strong>Ask a question</strong> pop-up form and <strong>Custom option</strong> fields (text, dropdown, buttons, checkbox) saved on the order line.</li><li>Free shipping thresholds by country or currency; an optional window after adding to the cart with suggestions.</li></ul>
-<h3 id="video">Video</h3>
+<h3 id="video"><span>Video</span><a class="heading-anchor" href="#video" aria-label="Link to Video">#</a></h3>
 <ul><li>Background videos in the <strong>Slideshow</strong> (per slide) and <strong>Collection with image</strong>: muted, looping, no pause button; only the current slide's video plays.</li><li>A <strong>Video speed</strong> slider (25–200%) in every section with video.</li><li>Sharp playback: short loops play Shopify's 1080p version from the first frame (not the adaptive stream, which starts at 480p); reels and stories opened full screen play the uploaded file at full size. Videos load only when needed.</li></ul>
-<h3 id="languages-and-seo">Languages and SEO</h3>
-<ul><li>English, French, German, Italian and Spanish, for shoppers and in the theme editor.</li><li>Right-to-left languages (Arabic, Hebrew and others) are mirrored.</li><li>Heading tag setting (H1–H4) on content sections, without changing the look.</li></ul>
-<h3 id="product-page">Product page</h3>
-<ul><li>Gallery: grid, one column, slideshow or carousel; full-screen zoom; video and 3D; size chart as the last photo.</li><li>Size chart with a cm / in switch, model size, other colors, stock status and remaining stock bar, pre-order, pickup availability, gift card recipient form.</li><li>Delivery estimate (timeline or one line) with dispatch days, cutoff countdown, closed weekdays and holidays, from the block or from Shopify admin metafields.</li><li>Icon list, bundle offer, collapsible tabs, complementary products, sticky add to cart bar.</li><li>B2B quantity rules and volume pricing.</li></ul>
-<h3 id="home-page-and-content-sections">Home page and content sections</h3>
-<ul><li>Slideshow (image or video slides; swipe, drag, trackpad; progress bar on the edge), hero with background video, collection list and carousel, featured collection (separate mobile maximum), collection with image (sideways or up-and-down products), product carousel, icons with text (grid, slider or marquee), logo list (grid, slider or marquee), testimonials, FAQ (with FAQPage data), timeline, blog posts, image with text, rich text, trust badges, countdown banner, newsletter, recently viewed (separate mobile maximum).</li><li>Password page: a full-screen launch page with countdown, waitlist sign-up and a collection preview.</li></ul>
-<h3 id="header-cart-and-global">Header, cart and global</h3>
-<ul><li>Announcement bar (slideshow or marquee), transparent header over the first section, sticky header, mega menu with image cards, icon between menu items, background blur, automatic popular searches, predictive search.</li><li>Cart drawer or page, free shipping and bundle progress bar, cart recommendations, savings line, option to open the drawer on add or show a short message instead.</li><li>Newsletter popup, back to top button, color schemes, typography and layout settings.</li><li>Home page photos and links don't open the save or copy menu on a long press (phones).</li></ul>
-<h3 id="theme-editor">Theme editor</h3>
-<ul><li>Short option names that fit the editor's buttons, with the details in each setting's help text; settings grouped under clear headings.</li><li>The Shop the look and Shoppable image popups stay open while you change their settings, so you can watch a dot move as you place it.</li></ul></main>
+<h3 id="languages-and-seo"><span>Languages and SEO</span><a class="heading-anchor" href="#languages-and-seo" aria-label="Link to Languages and SEO">#</a></h3>
+<ul><li>English, French, German, Italian and Spanish, for shoppers and in theme settings.</li><li>Right-to-left languages (Arabic, Hebrew and others) are mirrored.</li><li>Heading tag setting (H1–H4) on content sections, without changing the look.</li></ul>
+<h3 id="product-page"><span>Product page</span><a class="heading-anchor" href="#product-page" aria-label="Link to Product page">#</a></h3>
+<ul><li>Gallery: grid, one column, slideshow or carousel; full-screen zoom; video and 3D; size chart as the last photo.</li><li>Size chart with a crisp editorial table, inline cm / in header switch, active row highlight, model size, other colors, stock status and remaining stock bar, pre-order, pickup availability, gift card recipient form.</li><li>Delivery estimate (timeline or one line) with dispatch days, cutoff countdown, closed weekdays and holidays, from the block or from Shopify admin metafields.</li><li>Icon list, bundle offer, collapsible tabs, complementary products, sticky add to cart bar.</li><li>B2B quantity rules and volume pricing.</li></ul>
+<h3 id="home-page-and-content-sections"><span>Home page and content sections</span><a class="heading-anchor" href="#home-page-and-content-sections" aria-label="Link to Home page and content sections">#</a></h3>
+<ul><li>Slideshow (image or video slides; swipe, drag, trackpad; progress bar on the edge), hero with background video, collection list and carousel, featured collection (separate mobile maximum), collection with image (sideways or full-viewport vertical products), product carousel, icons with text (grid, slider or marquee), logo list (grid, slider or marquee), testimonials, FAQ (with editorial masthead, live search, category tabs, FAQPage data and a <code>page.faq</code> template), timeline, blog posts, image with text, rich text, trust badges, countdown banner, newsletter, recently viewed (separate mobile maximum).</li><li>Password page: a full-screen launch page with countdown, waitlist sign-up and a collection preview.</li></ul>
+<h3 id="header-cart-and-global"><span>Header, cart and global</span><a class="heading-anchor" href="#header-cart-and-global" aria-label="Link to Header, cart and global">#</a></h3>
+<ul><li>Announcement bar (slideshow or marquee), transparent header over the first section, sticky header, mega menu with image cards, icon between menu items, background blur, automatic popular searches, predictive search.</li><li>Cart drawer or page, free shipping and bundle progress bar, cart message (4 styles: Strip, Accent, Card, Ribbon, with icon selector), redesigned gift wrap toggle with style pills and live character counter, cart recommendations, savings line, option to open the drawer on add or show a short message instead.</li><li>Footer with up to 24 blocks (Brand / logo, Links / menu with row, grid, stack and accordion layouts, FAQ items, Contact info, Image, Newsletter and Text).</li><li>Newsletter popup, back to top button, unified custom variant dropdowns, theme-styled desktop scrollbars, color schemes, typography and layout settings.</li><li>Home page photos and links don't open the save or copy menu on a long press (phones).</li></ul>
+<h3 id="theme-editor"><span>Theme editor</span><a class="heading-anchor" href="#theme-editor" aria-label="Link to Theme editor">#</a></h3>
+<ul><li>Short option names that fit the editor's buttons, with the details in each setting's help text; settings grouped under clear headings.</li><li>The Shop the look and Shoppable image popups stay open while you change their settings, so you can watch a dot move as you place it.</li></ul>
+    <nav class="page-nav" aria-label="Page navigation"><a href="support.html"><small>← Previous</small><strong>Support</strong></a></nav>
+  </main>
 </div>
-<footer><p>Manifesto is a Shopify theme by PxlsLab. Questions? <a href="https://tally.so/r/8NxgAk">Contact support</a>.</p></footer>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p>Manifesto is a Shopify theme by PxlsLab.</p>
+    <p>Need help? <a href="https://tally.so/r/8NxgAk" target="_blank" rel="noopener">Contact support</a> · <a href="support.html">Support policy</a> · <a href="release-notes.html">Release notes</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(() => {
+  // Theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn?.addEventListener('click', () => {
+    const isDark = document.documentElement.dataset.theme === 'dark' ||
+      (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('manifesto-docs-theme', next); } catch (e) {}
+  });
+
+  // Copy buttons on code blocks
+  document.querySelectorAll('[data-copy-code]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const text = btn.nextElementSibling?.textContent || '';
+      navigator.clipboard?.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      });
+    });
+  });
+
+  // Back to top
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop?.classList.toggle('is-visible', window.scrollY > 420);
+  }, { passive: true });
+  toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Scrollspy for desktop TOC
+  const tocLinks = [...document.querySelectorAll('.toc-desktop .toc-list a')];
+  if (tocLinks.length) {
+    const targets = tocLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const setActive = (id) => {
+      tocLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
+    };
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: '-12% 0px -78% 0px' });
+    targets.forEach((el) => obs.observe(el));
+    setActive(targets[0]?.id);
+  }
+
+  // Close mobile TOC after choosing a link
+  const mobileToc = document.querySelector('.toc-mobile');
+  mobileToc?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (mobileToc.open = false)));
+
+  // Live in-page search (headings, FAQ items, table rows)
+  const input = document.getElementById('docsSearch');
+  const resultsBox = document.getElementById('docsSearchResults');
+  if (input && resultsBox) {
+    const entries = [];
+    document.querySelectorAll('main h2[id], main h3[id]').forEach((h) => {
+      const next = h.nextElementSibling?.textContent?.trim() || '';
+      entries.push({ id: h.id, title: h.querySelector('span')?.textContent || h.textContent, text: (h.textContent + ' ' + next).toLowerCase(), snippet: next.slice(0, 110) });
+    });
+    document.querySelectorAll('main details.faq-item[id]').forEach((d) => {
+      const q = d.querySelector('summary span')?.textContent || '';
+      const a = d.querySelector('.faq-answer')?.textContent?.trim() || '';
+      entries.push({ id: d.id, title: q, text: (q + ' ' + a).toLowerCase(), snippet: a.slice(0, 110), details: d });
+    });
+    document.querySelectorAll('main tbody tr').forEach((tr) => {
+      const cells = [...tr.querySelectorAll('td')].map((td) => td.textContent.trim());
+      if (cells.length < 2) return;
+      let heading = tr.closest('.table-wrap')?.previousElementSibling;
+      while (heading && !/^H[23]$/.test(heading.tagName)) heading = heading.previousElementSibling;
+      if (!heading?.id) return;
+      entries.push({ id: heading.id, title: cells[0], text: cells.join(' ').toLowerCase(), snippet: cells.slice(1).join(' · ').slice(0, 110) });
+    });
+
+    const render = (q) => {
+      const term = q.trim().toLowerCase();
+      if (!term) { resultsBox.classList.remove('is-open'); resultsBox.innerHTML = ''; return; }
+      const hits = entries.filter((e) => e.text.includes(term)).slice(0, 10);
+      if (!hits.length) {
+        resultsBox.innerHTML = '<div class="search-results__empty">No matches on this page.</div>';
+      } else {
+        resultsBox.innerHTML = hits.map((h) =>
+          `<a class="search-results__item" href="#${h.id}" data-hit-id="${h.id}"><span class="search-results__title">${h.title}</span><span class="search-results__snippet">${h.snippet}</span></a>`
+        ).join('');
+      }
+      resultsBox.classList.add('is-open');
+    };
+
+    input.addEventListener('input', () => render(input.value));
+    resultsBox.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-hit-id]');
+      if (!link) return;
+      const target = document.getElementById(link.dataset.hitId);
+      if (target?.tagName === 'DETAILS') target.open = true;
+      resultsBox.classList.remove('is-open');
+      input.value = '';
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) resultsBox.classList.remove('is-open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+        e.preventDefault();
+        input.focus();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus();
+      } else if (e.key === 'Escape') {
+        resultsBox.classList.remove('is-open');
+        input.blur();
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
